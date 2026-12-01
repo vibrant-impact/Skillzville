@@ -5,7 +5,8 @@ Skill‑Swap / Peer Learning App
 The Skill-Swap application will be developed using Angular for the front end and JSON Server as a local REST API and database. The application will allow users to register, log in, manage their personal skills and discover skills offered by other users.
 ------------------------------------------------------------------------------
 
-#Group Members : 
+# Group Members : 
+
 - Stephanie Otteson
 - Sheilamae Dalisayduremdes
 - Louise Rennick 

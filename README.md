@@ -9,7 +9,7 @@ The Skill-Swap application will be developed using Angular for the front end and
 
 - Stephanie Otteson
 - Sheilamae Dalisayduremdes
-- Louise Rennick 
+- Louise Rennick/Kate (Kate) Redman
 
 # Skill-Swap / Peer Learning App
 

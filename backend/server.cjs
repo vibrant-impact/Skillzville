@@ -193,6 +193,24 @@ function validateSkillFields(payload, isPartialUpdate, existingUsers) {
     }
   }
 
+  if (isPartialUpdate && payload.requestedByUserId !== undefined) {
+    if (payload.requestedByUserId === null) {
+      sanitized.requestedByUserId = null;
+      sanitized.requestedByName = null;
+      sanitized.requestedByEmail = null;
+    } else {
+      const requestedByUserId = String(payload.requestedByUserId).trim();
+      const requesterExists = existingUsers.some((user) => user.userId === requestedByUserId);
+      if (!requesterExists) {
+        validationErrors.push('Requested swap user does not exist.');
+      } else {
+        sanitized.requestedByUserId = requestedByUserId;
+        sanitized.requestedByName = String(payload.requestedByName ?? '').trim();
+        sanitized.requestedByEmail = String(payload.requestedByEmail ?? '').trim().toLowerCase();
+      }
+    }
+  }
+
   if (!isPartialUpdate) {
     const ownerId = String(payload.ownerId ?? '').trim();
     const ownerName = String(payload.ownerName ?? '').trim();

@@ -82,12 +82,17 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
   const currentUser = authService.getCurrentUser();
   const isOwnListing = currentUser?.userId === skill.ownerId;
   const isPending = skill.status === 'pending';
+  const isMatched = skill.status === 'matched';
 
   let actionButtonHtml = '';
   if (isOwnListing) {
     actionButtonHtml = `<span class="categoryBadge">Your Listing</span>`;
+  } else if (isMatched) {
+    actionButtonHtml = `<span class="listingTypeBadgeOffer">Swap Matched</span>`;
   } else if (isPending) {
-    actionButtonHtml = `<button type="button" class="secondaryButton" disabled>Swap Requested</button>`;
+    const requestedByLabel =
+      skill.requestedByUserId === currentUser?.userId ? 'Swap Requested by You' : 'Swap Pending';
+    actionButtonHtml = `<button type="button" class="secondaryButton" disabled>${requestedByLabel}</button>`;
   } else {
     actionButtonHtml = `<button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>`;
   }
@@ -123,7 +128,12 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
         return;
       }
 
-      await skillDataService.updateSkill(skill.skillId, { status: 'pending' });
+      await skillDataService.updateSkill(skill.skillId, {
+        status: 'pending',
+        requestedByUserId: signedInUser.userId,
+        requestedByName: signedInUser.fullName,
+        requestedByEmail: signedInUser.email
+      });
       showBrowseToast(`Swap request sent to ${skill.ownerName} for "${skill.skillName}"!`);
       await refreshSkillGrid();
     });

@@ -76,8 +76,11 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Stuck on broken mobile layouts? Let's pair-program and clean up your responsive breakpoints.",
-      "status": "pending",
-      "createdDate": "2026-11-28"
+      "status": "available",
+      "createdDate": "2026-11-28",
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-204",
@@ -121,8 +124,11 @@
       "skillLevel": "Beginner",
       "estimatedHours": 1,
       "description": "Looking for simple 45-minute batch cooking recipes for busy workweeks.",
-      "status": "available",
-      "createdDate": "2026-11-29"
+      "status": "pending",
+      "createdDate": "2026-11-29",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-207",
@@ -136,8 +142,11 @@
       "skillLevel": "Advanced",
       "estimatedHours": 2,
       "description": "I can teach you how to remove background hum, balance vocal levels, and export crisp WAV/MP3 files.",
-      "status": "available",
-      "createdDate": "2026-11-29"
+      "status": "pending",
+      "createdDate": "2026-11-29",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-208",
@@ -151,8 +160,11 @@
       "skillLevel": "Beginner",
       "estimatedHours": 2,
       "description": "Looking for someone to audit my portfolio meta tags, headings, and keyword strategy.",
-      "status": "available",
-      "createdDate": "2026-11-30"
+      "status": "pending",
+      "createdDate": "2026-11-30",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-209",
@@ -166,8 +178,11 @@
       "skillLevel": "Advanced",
       "estimatedHours": 1,
       "description": "Actionable checklist to improve conversion rates and search visibility for local service sites.",
-      "status": "available",
-      "createdDate": "2026-11-30"
+      "status": "pending",
+      "createdDate": "2026-11-30",
+      "requestedByUserId": "user-103",
+      "requestedByName": "Louise Rennick",
+      "requestedByEmail": "louise.rennick@triosstudent.com"
     },
     {
       "skillId": "skill-210",
@@ -181,8 +196,11 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Turn messy lecture notes into structured study guides and clean project README documentation.",
-      "status": "available",
-      "createdDate": "2026-11-30"
+      "status": "matched",
+      "createdDate": "2026-11-30",
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     }
   ]
 }

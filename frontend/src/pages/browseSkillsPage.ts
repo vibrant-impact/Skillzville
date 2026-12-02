@@ -84,7 +84,12 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
       skill.requestedByUserId === currentUser?.userId ? 'Swap Requested by You' : 'Swap Pending';
     actionButtonHtml = `<button type="button" class="secondaryButton" disabled>${requestedByLabel}</button>`;
   } else {
-    actionButtonHtml = `<button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>`;
+    actionButtonHtml = `
+      <div class="demoButtonsRow">
+        <a href="./contact.html?skillId=${encodeURIComponent(skill.skillId)}" class="secondaryButton">Connect</a>
+        <button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>
+      </div>
+    `;
   }
 
   cardArticle.innerHTML = `

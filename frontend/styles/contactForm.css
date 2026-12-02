@@ -1,0 +1,626 @@
+/* =========================================
+   SKILLZVILLE - CONTACT FORM
+   Unified Navy-to-Teal Design System
+========================================= */
+
+.contactPage {
+    --contact-navy: #102B46;
+    --contact-teal: #087C80;
+    --contact-teal-hover: #075F63;
+    --contact-mint: #5EEAD4;
+    --contact-mint-soft: #A5F3E9;
+    --contact-light: #EAF4F5;
+    --contact-text: #334155;
+    --contact-border: #CBD9E2;
+
+    max-width: 1100px;
+    margin: 2.5rem auto 3rem;
+    padding: 0 1.5rem;
+}
+
+.contactPage * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN CONTACT CARD
+========================================= */
+
+.contactCard {
+    background: #FFFFFF;
+    border: 1px solid #DCE7EC;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #173B5120;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.contactHero {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 2.75rem;
+    background: linear-gradient(115deg, #102B46, #155C70);
+    border-bottom: 3px solid var(--contact-mint);
+    color: #FFFFFF;
+}
+
+.contactHero::after {
+    content: "✦";
+    position: absolute;
+    right: 25px;
+    bottom: -65px;
+    font-size: 260px;
+    color: rgba(94, 234, 212, 0.12);
+    pointer-events: none;
+}
+
+.contactEyebrow {
+    position: relative;
+    z-index: 1;
+    color: var(--contact-mint-soft);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    margin-bottom: 0.85rem;
+}
+
+.contactHero h1 {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    letter-spacing: -0.03em;
+}
+
+.contactHero p {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    color: #D5E9EF;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =========================================
+   HERO TAGS
+========================================= */
+
+.contactHeroTags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.65rem;
+}
+
+.contactHeroTags span {
+    padding: 0.55rem 1rem;
+    border: 1px solid #5EEAD44D;
+    border-radius: 999px;
+    background: #0D223880;
+    color: #E2F1F5;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   FORM CONTAINER
+========================================= */
+
+#contactForm {
+    padding: 1rem 2.75rem 2.5rem;
+}
+
+.contactSection {
+    padding: 1.85rem 0;
+    border-bottom: 1px solid #DCE7EC;
+}
+
+.contactSectionTitle {
+    color: #155E63;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.55rem;
+}
+
+.contactSectionDescription {
+    color: #526579;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0 0 1.5rem;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.contactGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+}
+
+.contactFullWidth {
+    grid-column: 1 / -1;
+}
+
+.contactField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.contactField label {
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.requiredMark {
+    color: var(--contact-teal);
+    margin-left: 3px;
+}
+
+/* =========================================
+   INPUTS AND SELECT FIELDS
+========================================= */
+
+.contactInput,
+.contactTextarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--contact-border);
+    border-radius: 10px;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.contactInput:hover,
+.contactTextarea:hover {
+    border-color: #15938E;
+}
+
+.contactInput:focus,
+.contactTextarea:focus {
+    border-color: var(--contact-teal);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px #087C8020;
+}
+
+.contactInput[readonly] {
+    background: #EAF4F5;
+    color: #155E63;
+    font-weight: 600;
+    cursor: default;
+}
+
+.contactInput::placeholder,
+.contactTextarea::placeholder {
+    color: #94A3B8;
+}
+
+select.contactInput {
+    cursor: pointer;
+}
+
+/* =========================================
+   MESSAGE TEXTAREA
+========================================= */
+
+.contactTextarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+.contactCounter {
+    text-align: right;
+    color: #526579;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.contactCounter.characterLimit {
+    color: #B45309;
+    font-weight: 700;
+}
+
+/* =========================================
+   VALIDATION ERRORS
+========================================= */
+
+.contactError {
+    color: #991B1B;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.contactError:empty {
+    display: none;
+}
+
+.contactInput[aria-invalid="true"],
+.contactTextarea[aria-invalid="true"] {
+    border-color: #DC2626;
+    background: #FEF2F2;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* =========================================
+   AGREEMENT SECTION
+========================================= */
+
+.contactAgreement {
+    padding: 1.25rem 1.35rem;
+    border: 1px solid #B8E0DE;
+    border-radius: 12px;
+    background: var(--contact-light);
+}
+
+.contactAgreement label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    color: #334155;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    cursor: pointer;
+}
+
+.contactAgreement input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--contact-teal);
+    cursor: pointer;
+}
+
+.contactAgreement input[aria-invalid="true"] {
+    outline: 2px solid #DC2626;
+    outline-offset: 2px;
+}
+
+.contactAgreement .contactError {
+    display: block;
+    margin-top: 0.6rem;
+}
+
+.contactAgreement .contactError:empty {
+    display: none;
+}
+
+/* =========================================
+   FORM ACTION BUTTONS
+========================================= */
+
+.contactActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 1.75rem;
+}
+
+.contactCancelButton,
+.contactResetButton,
+.contactSubmitButton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 0.75rem 1.35rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.contactCancelButton {
+    border: 1px solid #CBD5E1;
+    background: #E2E8F0;
+    color: #1E293B;
+}
+
+.contactCancelButton:hover {
+    background: #CBD5E1;
+}
+
+.contactResetButton {
+    border: 1px solid #B8E0DE;
+    background: var(--contact-light);
+    color: #155E63;
+}
+
+.contactResetButton:hover:not(:disabled) {
+    background: #D5ECEB;
+}
+
+.contactSubmitButton {
+    border: none;
+    background: var(--contact-teal);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px #087C8033;
+}
+
+.contactSubmitButton:hover:not(:disabled) {
+    background: var(--contact-teal-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px #087C8047;
+}
+
+.contactSubmitButton:disabled,
+.contactResetButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.contactActions a:focus-visible,
+.contactActions button:focus-visible {
+    outline: 3px solid #0B8E99;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   SUCCESS & SUBMISSION ERROR MESSAGES
+========================================= */
+
+.contactSuccess {
+    margin: 1.75rem 2.75rem 0;
+    padding: 1.15rem 1.35rem;
+    border: 1px solid #86EFAC;
+    border-left: 5px solid #16A34A;
+    border-radius: 12px;
+    background: #DCFCE7;
+    color: #166534;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.6;
+    animation: contactFadeIn 0.35s ease;
+}
+
+.contactSuccess[hidden] {
+    display: none;
+}
+
+.contactPage .contactSubmissionError {
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    border-left: 5px solid #DC2626;
+    border-radius: 12px;
+    color: #991B1B;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+@keyframes contactFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   SELECTED SKILL AND RECIPIENT PANEL
+========================================= */
+
+.contactPage .selectedSkillPanel {
+    background: linear-gradient(135deg, #EAF4F5, #F0F9F8);
+    border: 1px solid #B8E0DE;
+    border-left: 5px solid var(--contact-teal);
+    border-radius: 16px;
+    padding: 1.65rem;
+    margin: 1.25rem 0 1.75rem;
+    box-shadow: 0 5px 18px #193B5010;
+}
+
+.contactPage .selectedSkillPanel[hidden],
+.contactPage .contactSubmissionError[hidden] {
+    display: none;
+}
+
+.contactPage .selectedSkillEyebrow {
+    color: var(--contact-teal);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    margin-bottom: 0.55rem;
+}
+
+.contactPage .selectedSkillPanel h2 {
+    color: #17354E;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin: 0 0 1.25rem;
+}
+
+.contactPage .selectedSkillGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.contactPage .selectedSkillDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    background: #FFFFFF;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid #CBE7E6;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #193B500A;
+    overflow-wrap: anywhere;
+}
+
+.contactPage .selectedSkillDetail span {
+    color: #526579;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.contactPage .selectedSkillDetail strong {
+    color: #155E63;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.contactPage .selectedSkillNote {
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 1.15rem 0 0;
+}
+
+/* =========================================
+   PRIVACY NOTICE & FOOTER
+========================================= */
+
+.contactPrivacy {
+    margin-top: 1.5rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 10px;
+    background: #F0F5F8;
+    color: #526579;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.contactFooter {
+    margin-top: 3.5rem;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid #5EEAD433;
+    background: linear-gradient(90deg, #0D2238 0%, #102B46 55%, #134456 100%);
+    color: #D5E9EF;
+    text-align: center;
+}
+
+.contactFooter p {
+    margin: 0.35rem 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.contactFooter p:first-child {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* =========================================
+   TABLET & MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 800px) {
+    .contactPage {
+        margin: 1.5rem auto 2.5rem;
+        padding: 0 1rem;
+    }
+
+    .contactHero {
+        padding: 2rem 1.65rem;
+    }
+
+    #contactForm {
+        padding: 0.75rem 1.65rem 1.85rem;
+    }
+
+    .contactSuccess {
+        margin: 1.5rem 1.65rem 0;
+    }
+
+    .contactGrid {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .contactCard {
+        border-radius: 16px;
+    }
+
+    .contactHero {
+        padding: 1.65rem 1.3rem;
+    }
+
+    .contactHeroTags span {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.78rem;
+    }
+
+    #contactForm {
+        padding: 0.5rem 1.3rem 1.5rem;
+    }
+
+    .contactPage .selectedSkillGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .contactPage .selectedSkillPanel {
+        padding: 1.25rem;
+    }
+
+    .contactActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contactCancelButton,
+    .contactResetButton,
+    .contactSubmitButton {
+        width: 100%;
+    }
+
+    .contactSuccess {
+        margin: 1.25rem 1.3rem 0;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .contactPage *,
+    .contactPage *::before,
+    .contactPage *::after {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+}

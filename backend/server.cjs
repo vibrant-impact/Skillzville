@@ -415,7 +415,7 @@ http.createServer(async (req, res) => {
   const isAllowedPath =
     resolvedFilePath.startsWith(frontendRoot + path.sep) &&
     mimeTypes[extension] &&
-    (/^\/(index|browse|dashboard|postSkill)\.html$/.test(requestedPath) ||
+    (/^\/(index|browse|dashboard|postSkill|contact)\.html$/.test(requestedPath) ||
       /^\/(dist|styles)\//.test(requestedPath));
 
   if (!isAllowedPath) {

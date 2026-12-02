@@ -24,7 +24,7 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  border-bottom: 1px solid #5EEAD433;
+  border-bottom: 3px solid #5EEAD4;
   box-shadow: 0 6px 20px #0D223824;
 }
 

@@ -448,9 +448,9 @@ body {
 
 .searchAndTypeRow {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  grid-template-columns: 1.4fr minmax(190px, 0.75fr) auto;
+  gap: 0.85rem;
+  align-items: center;
 }
 
 .typeToggleGroup {

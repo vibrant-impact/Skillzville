@@ -39,7 +39,7 @@
       <a href="./postSkill.html" class="primaryButton">+ Post a Skill</a>
     </section>
 
-    <!-- Search, Type Toggle & Category Pills -->
+    <!-- Search, Category Dropdown & Type Toggle -->
     <section class="filterControlPanel">
       <div class="searchAndTypeRow">
         <input
@@ -49,6 +49,14 @@
           placeholder="Search by skill, title, description, or member name..."
           aria-label="Search skills"
         />
+
+        <select
+          id="categoryFilterSelect"
+          class="formSelect"
+          aria-label="Filter by category"
+        >
+          <!-- Populated dynamically from SKILL_CATEGORIES -->
+        </select>
 
         <div class="typeToggleGroup" role="group" aria-label="Filter by listing type">
           <button type="button" class="typeToggleButton typeToggleButtonActive" data-listing-type="all">
@@ -61,10 +69,6 @@
             Want to Learn
           </button>
         </div>
-      </div>
-
-      <div id="categoryPillsContainer" class="categoryPillsRow" role="group" aria-label="Filter by category">
-        <!-- Populated dynamically from SKILL_CATEGORIES -->
       </div>
     </section>
 

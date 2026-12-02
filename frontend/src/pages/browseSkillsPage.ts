@@ -15,7 +15,7 @@ let selectedListingType: ListingType | 'all' = 'all';
 let currentSearchQuery = '';
 
 const skillSearchInput = document.getElementById('skillSearchInput') as HTMLInputElement;
-const categoryPillsContainer = document.getElementById('categoryPillsContainer') as HTMLDivElement;
+const categoryFilterSelect = document.getElementById('categoryFilterSelect') as HTMLSelectElement;
 const skillsGridContainer = document.getElementById('skillsGridContainer') as HTMLElement;
 const resultsCountLabel = document.getElementById('resultsCountLabel') as HTMLSpanElement;
 const clearFiltersButton = document.getElementById('clearFiltersButton') as HTMLButtonElement;
@@ -44,25 +44,15 @@ function showBrowseToast(message: string): void {
   }, 3500);
 }
 
-function renderCategoryPills(): void {
-  const allCategories: Array<SkillCategory | 'All'> = ['All', ...SKILL_CATEGORIES];
-  categoryPillsContainer.innerHTML = '';
+function populateCategoryDropdown(): void {
+  categoryFilterSelect.replaceChildren();
+  categoryFilterSelect.add(new Option('All Categories', 'All'));
 
-  allCategories.forEach((category) => {
-    const pillButton = document.createElement('button');
-    pillButton.type = 'button';
-    pillButton.textContent = category;
-    pillButton.className =
-      category === selectedCategory ? 'categoryPill categoryPillActive' : 'categoryPill';
+  for (const category of SKILL_CATEGORIES) {
+    categoryFilterSelect.add(new Option(category, category));
+  }
 
-    pillButton.addEventListener('click', () => {
-      selectedCategory = category;
-      renderCategoryPills();
-      refreshSkillGrid();
-    });
-
-    categoryPillsContainer.appendChild(pillButton);
-  });
+  categoryFilterSelect.value = selectedCategory;
 }
 
 function escapeHtml(rawText: string): string {
@@ -156,7 +146,7 @@ async function refreshSkillGrid(): Promise<void> {
     skillsGridContainer.innerHTML = `
       <div class="emptyStateCard" style="grid-column: 1 / -1;">
         <h3>No matching skills found</h3>
-        <p>Try clearing your search term or switching back to "All" categories.</p>
+        <p>Try clearing your search term or switching back to "All Categories".</p>
       </div>
     `;
     return;
@@ -170,8 +160,13 @@ async function refreshSkillGrid(): Promise<void> {
 
 async function initializeBrowsePage(): Promise<void> {
   renderNavbarSession();
-  renderCategoryPills();
+  populateCategoryDropdown();
   await refreshSkillGrid();
+
+  categoryFilterSelect.addEventListener('change', () => {
+    selectedCategory = categoryFilterSelect.value as SkillCategory | 'All';
+    refreshSkillGrid();
+  });
 
   skillSearchInput.addEventListener('input', () => {
     currentSearchQuery = skillSearchInput.value;
@@ -193,12 +188,12 @@ async function initializeBrowsePage(): Promise<void> {
     selectedListingType = 'all';
     currentSearchQuery = '';
     skillSearchInput.value = '';
+    categoryFilterSelect.value = 'All';
 
     typeToggleButtons.forEach((btn) => {
       btn.classList.toggle('typeToggleButtonActive', btn.dataset.listingType === 'all');
     });
 
-    renderCategoryPills();
     refreshSkillGrid();
   });
 

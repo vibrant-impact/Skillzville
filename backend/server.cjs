@@ -44,12 +44,12 @@ function parseRequestBody(req) {
   return new Promise((resolve, reject) => {
     let bodyText = '';
     let byteLength = 0;
-    const maxBytes = 1024 * 1024; // 1 MB limit
+    const maxBytes = 2 * 1024 * 1024; // 2 MB limit (supports avatar Data URLs)
 
     req.on('data', (chunk) => {
       byteLength += chunk.length;
       if (byteLength > maxBytes) {
-        const payloadTooLargeError = new Error('Request payload exceeds 1 MB limit.');
+        const payloadTooLargeError = new Error('Request payload exceeds 2 MB limit.');
         payloadTooLargeError.statusCode = 413;
         reject(payloadTooLargeError);
         req.destroy();
@@ -296,6 +296,110 @@ http.createServer(async (req, res) => {
         return sendJson(res, 201, safeCreatedUser);
       }
 
+      // PATCH /api/users/:userId (Update account details & avatar)
+      const userIdMatch = pathname.match(/^\/api\/users\/([^/]+)$/);
+      if (req.method === 'PATCH' && userIdMatch) {
+        const targetUserId = userIdMatch[1];
+        const userIndex = database.users.findIndex((u) => u.userId === targetUserId);
+        if (userIndex === -1) {
+          return sendJson(res, 404, { message: 'User not found.' });
+        }
+
+        const body = await parseRequestBody(req);
+        const targetUser = database.users[userIndex];
+        const validationErrors = [];
+
+        if (body.fullName !== undefined) {
+          const fullName = String(body.fullName ?? '').trim();
+          if (fullName.length < 2 || fullName.length > 80) {
+            validationErrors.push('Full name must be between 2 and 80 characters.');
+          } else {
+            targetUser.fullName = fullName;
+          }
+        }
+
+        if (body.email !== undefined) {
+          const email = String(body.email ?? '').trim().toLowerCase();
+          const emailTaken = database.users.some(
+            (u) => u.userId !== targetUserId && u.email.toLowerCase() === email
+          );
+          if (!isValidEmail(email)) {
+            validationErrors.push('A valid email address is required.');
+          } else if (emailTaken) {
+            validationErrors.push('Another account is already using that email.');
+          } else {
+            targetUser.email = email;
+          }
+        }
+
+        if (body.bio !== undefined) {
+          const bio = String(body.bio ?? '').trim();
+          if (bio.length > 300) {
+            validationErrors.push('Bio must be 300 characters or fewer.');
+          } else {
+            targetUser.bio = bio;
+          }
+        }
+
+        if (body.password !== undefined && String(body.password).length > 0) {
+          const password = String(body.password);
+          if (password.length < 6 || password.length > 100) {
+            validationErrors.push('New password must be between 6 and 100 characters.');
+          } else {
+            targetUser.password = password;
+          }
+        }
+
+        if (body.avatarUrl !== undefined) {
+          if (body.avatarUrl === null || body.avatarUrl === '') {
+            delete targetUser.avatarUrl;
+          } else {
+            const avatarUrl = String(body.avatarUrl);
+            if (!avatarUrl.startsWith('data:image/')) {
+              validationErrors.push('Avatar must be a valid image file.');
+            } else {
+              targetUser.avatarUrl = avatarUrl;
+            }
+          }
+        }
+
+        if (validationErrors.length > 0) {
+          return sendJson(res, 400, {
+            message: validationErrors[0],
+            errors: validationErrors
+          });
+        }
+
+        // Sync updated name and email across existing skills
+        database.skills.forEach((skill) => {
+          if (skill.ownerId === targetUserId) {
+            skill.ownerName = targetUser.fullName;
+            skill.ownerEmail = targetUser.email;
+          }
+          if (skill.requestedByUserId === targetUserId) {
+            skill.requestedByName = targetUser.fullName;
+            skill.requestedByEmail = targetUser.email;
+          }
+        });
+
+        // Sync updated name and email across existing messages
+        if (Array.isArray(database.messages)) {
+          database.messages.forEach((msg) => {
+            if (msg.senderId === targetUserId) {
+              msg.senderName = targetUser.fullName;
+              msg.senderEmail = targetUser.email;
+            }
+            if (msg.recipientId === targetUserId) {
+              msg.recipientName = targetUser.fullName;
+            }
+          });
+        }
+
+        writeDatabase(database);
+        const { password: omittedPassword, ...safeUpdatedUser } = targetUser;
+        return sendJson(res, 200, safeUpdatedUser);
+      }
+
       // POST /api/auth/login
       if (req.method === 'POST' && pathname === '/api/auth/login') {
         const credentials = await parseRequestBody(req);
@@ -486,8 +590,6 @@ http.createServer(async (req, res) => {
       }
 
       return sendJson(res, 405, { message: `Route or method ${req.method} ${pathname} is not supported.` });
-
-      return sendJson(res, 405, { message: `Route or method ${req.method} ${pathname} is not supported.` });
     } catch (error) {
       const statusCode = error && typeof error.statusCode === 'number' ? error.statusCode : 500;
       const errorMessage =
@@ -511,8 +613,8 @@ http.createServer(async (req, res) => {
   const isAllowedPath =
     resolvedFilePath.startsWith(frontendRoot + path.sep) &&
     mimeTypes[extension] &&
-    (/^\/(index|browse|dashboard|postSkill|contact|members)\.html$/.test(requestedPath) ||
-    /^\/(dist|styles)\//.test(requestedPath));
+    (/^\/(index|browse|dashboard|postSkill|contact|members|account)\.html$/.test(requestedPath) ||
+      /^\/(dist|styles)\//.test(requestedPath));
 
   if (!isAllowedPath) {
     res.writeHead(404).end('Not found');

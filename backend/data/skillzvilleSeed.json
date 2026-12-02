@@ -14,12 +14,15 @@
       "email": "sheilamae.dalisayduremdes@triosstudent.com",
       "password": "password123",
       "bio": "Frontend builder learning full-stack workflows and offering conversational Tagalog and CSS layout tips.",
-      "joinedDate": "2026-11-02"
+      "joinedDate": "2026-11-02",
+      "savedSkillIds": [
+        "skill-201"
+      ]
     },
     {
       "userId": "user-103",
-      "fullName": "Louise Rennick",
-      "email": "louise.rennick@triosstudent.com",
+      "fullName": "Kate Redman",
+      "email": "kate.redman@triosstudent.com",
       "password": "password123",
       "bio": "Instructor and mentor happy to trade code architecture reviews for acoustic guitar lessons.",
       "joinedDate": "2026-11-03",
@@ -97,17 +100,17 @@
       "skillLevel": "Beginner",
       "estimatedHours": 1,
       "description": "Looking for a patient conversation partner for 30-minute weekly travel vocabulary practice.",
-      "status": "available",
+      "status": "pending",
       "createdDate": "2026-11-29",
-      "requestedByUserId": null,
-      "requestedByName": null,
-      "requestedByEmail": null
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-205",
       "ownerId": "user-103",
-      "ownerName": "Louise Rennick",
-      "ownerEmail": "louise.rennick@triosstudent.com",
+      "ownerName": "Kate Redman",
+      "ownerEmail": "kate.redman@triosstudent.com",
       "listingType": "offer",
       "title": "TypeScript Architecture & Git Branch Workflow Coaching",
       "skillName": "TypeScript & Git Workflows",
@@ -121,8 +124,8 @@
     {
       "skillId": "skill-206",
       "ownerId": "user-103",
-      "ownerName": "Louise Rennick",
-      "ownerEmail": "louise.rennick@triosstudent.com",
+      "ownerName": "Kate Redman",
+      "ownerEmail": "kate.redman@triosstudent.com",
       "listingType": "request",
       "title": "Seeking High-Protein Sunday Meal Prep Ideas",
       "skillName": "Batch Meal Prep",
@@ -187,8 +190,8 @@
       "status": "pending",
       "createdDate": "2026-11-30",
       "requestedByUserId": "user-103",
-      "requestedByName": "Louise Rennick",
-      "requestedByEmail": "louise.rennick@triosstudent.com"
+      "requestedByName": "Kate Redman",
+      "requestedByEmail": "kate.redman@triosstudent.com"
     },
     {
       "skillId": "skill-210",
@@ -210,6 +213,34 @@
     }
   ],
   "messages": [
+    {
+      "messageId": "msg-1796252639238",
+      "senderId": "user-101",
+      "senderName": "Stephanie Otteson",
+      "senderEmail": "stephanie.otteson@triosstudent.com",
+      "recipientId": "user-102",
+      "recipientName": "Sheilamae Dalisayduremdes",
+      "skillId": "skill-204",
+      "skillName": "Conversational Spanish",
+      "reason": "teach",
+      "subject": "Skill Swap: Conversational Spanish",
+      "body": "This is a test swap message",
+      "sentDate": "2026-12-02"
+    },
+    {
+      "messageId": "msg-1796252582071",
+      "senderId": "user-101",
+      "senderName": "Stephanie Otteson",
+      "senderEmail": "stephanie.otteson@triosstudent.com",
+      "recipientId": "user-102",
+      "recipientName": "Sheilamae Dalisayduremdes",
+      "skillId": null,
+      "skillName": null,
+      "reason": "exchange",
+      "subject": "Skillzville Connection with Sheilamae Dalisayduremdes",
+      "body": "This is a test message",
+      "sentDate": "2026-12-02"
+    },
     {
       "messageId": "msg-1796249795876",
       "senderId": "user-101",

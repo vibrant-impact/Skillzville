@@ -6,9 +6,19 @@
   <title>Browse Skills | Skillzville</title>
   <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
 </head>
-<body>
+<body class="browsePage">
   <header class="topNavbar">
-    <a href="./index.html" class="brandLogo">Skillz<span class="brandAccent">ville</span></a>
+    <a href="./index.html" class="brandLogo">
+      <span class="brandMark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 10l5-5 5 5" />
+          <path d="M12 5v9" />
+          <path d="M17 14l-5 5-5-5" />
+          <path d="M12 19v-9" />
+        </svg>
+      </span>
+      <span class="brandWordmark">Skillz<span class="brandAccent">ville</span></span>
+    </a>
     <nav class="navLinksGroup">
       <a href="./index.html" class="navLink">Home</a>
       <a href="./browse.html" class="navLink navLinkActive">Browse Skills</a>
@@ -20,12 +30,13 @@
   </header>
 
   <main class="pageContainer">
-    <section class="browseHeader">
+    <section class="browseHeader browseHero">
       <div>
+        <p class="eyebrow">PEER DIRECTORY</p>
         <h1 class="pageHeading">Skill Directory</h1>
         <p class="pageSubheading">Filter by category, search by keyword, or find peers ready to swap.</p>
       </div>
-      <a href="./postSkill.html" class="primaryButton" style="text-decoration: none;">+ Post a Skill</a>
+      <a href="./postSkill.html" class="primaryButton">+ Post a Skill</a>
     </section>
 
     <!-- Search, Type Toggle & Category Pills -->

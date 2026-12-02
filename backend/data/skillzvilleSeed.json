@@ -76,7 +76,7 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Stuck on broken mobile layouts? Let's pair-program and clean up your responsive breakpoints.",
-      "status": "available",
+      "status": "pending",
       "createdDate": "2026-11-28"
     },
     {
@@ -106,7 +106,7 @@
       "skillLevel": "Advanced",
       "estimatedHours": 2,
       "description": "Learn clean module separation, strict typing, and conflict-free team pull requests.",
-      "status": "available",
+      "status": "pending",
       "createdDate": "2026-11-29"
     },
     {

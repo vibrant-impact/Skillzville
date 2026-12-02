@@ -22,7 +22,10 @@
       "email": "louise.rennick@triosstudent.com",
       "password": "password123",
       "bio": "Instructor and mentor happy to trade code architecture reviews for acoustic guitar lessons.",
-      "joinedDate": "2026-11-03"
+      "joinedDate": "2026-11-03",
+      "savedSkillIds": [
+        "skill-210"
+      ]
     },
     {
       "userId": "user-104",
@@ -76,11 +79,11 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Stuck on broken mobile layouts? Let's pair-program and clean up your responsive breakpoints.",
-      "status": "available",
+      "status": "pending",
       "createdDate": "2026-11-28",
-      "requestedByUserId": null,
-      "requestedByName": null,
-      "requestedByEmail": null
+      "requestedByUserId": "user-101",
+      "requestedByName": "Stephanie Otteson",
+      "requestedByEmail": "stephanie.otteson@triosstudent.com"
     },
     {
       "skillId": "skill-204",
@@ -95,7 +98,10 @@
       "estimatedHours": 1,
       "description": "Looking for a patient conversation partner for 30-minute weekly travel vocabulary practice.",
       "status": "available",
-      "createdDate": "2026-11-29"
+      "createdDate": "2026-11-29",
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-205",
@@ -160,11 +166,11 @@
       "skillLevel": "Beginner",
       "estimatedHours": 2,
       "description": "Looking for someone to audit my portfolio meta tags, headings, and keyword strategy.",
-      "status": "pending",
+      "status": "available",
       "createdDate": "2026-11-30",
-      "requestedByUserId": "user-101",
-      "requestedByName": "Stephanie Otteson",
-      "requestedByEmail": "stephanie.otteson@triosstudent.com"
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-209",
@@ -196,11 +202,27 @@
       "skillLevel": "Intermediate",
       "estimatedHours": 1,
       "description": "Turn messy lecture notes into structured study guides and clean project README documentation.",
-      "status": "matched",
+      "status": "available",
       "createdDate": "2026-11-30",
-      "requestedByUserId": "user-101",
-      "requestedByName": "Stephanie Otteson",
-      "requestedByEmail": "stephanie.otteson@triosstudent.com"
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
+    }
+  ],
+  "messages": [
+    {
+      "messageId": "msg-1796249795876",
+      "senderId": "user-101",
+      "senderName": "Stephanie Otteson",
+      "senderEmail": "stephanie.otteson@triosstudent.com",
+      "recipientId": "user-102",
+      "recipientName": "Sheilamae Dalisayduremdes",
+      "skillId": "skill-203",
+      "skillName": "CSS Grid & Flexbox",
+      "reason": "learn",
+      "subject": "Skill Swap: CSS Grid & Flexbox",
+      "body": "swap request please",
+      "sentDate": "2026-12-02"
     }
   ]
 }

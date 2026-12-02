@@ -2,7 +2,8 @@ import {
   ListingType,
   SKILL_CATEGORIES,
   SkillCategory,
-  SkillItem
+  SkillItem,
+  UserProfile
 } from '../models/skillzvilleModels.js';
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
@@ -74,6 +75,20 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
   const isPending = skill.status === 'pending';
   const isMatched = skill.status === 'matched';
 
+  const savedSkillIds = currentUser?.savedSkillIds ?? [];
+  const isSaved = savedSkillIds.includes(skill.skillId);
+  const bookmarkButtonHtml =
+    currentUser && !isOwnListing
+      ? `<button
+          type="button"
+          class="bookmarkIconButton ${isSaved ? 'bookmarkIconButtonSaved' : ''}"
+          data-skill-id="${escapeHtml(skill.skillId)}"
+          aria-label="${isSaved ? 'Remove from saved skills' : 'Save skill'}"
+          aria-pressed="${isSaved}"
+          title="${isSaved ? 'Saved — click to remove' : 'Save skill for later'}"
+        >${isSaved ? '★' : '☆'}</button>`
+      : '';
+
   let actionButtonHtml = '';
   if (isOwnListing) {
     actionButtonHtml = `<span class="categoryBadge">Your Listing</span>`;
@@ -84,19 +99,17 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
       skill.requestedByUserId === currentUser?.userId ? 'Swap Requested by You' : 'Swap Pending';
     actionButtonHtml = `<button type="button" class="secondaryButton" disabled>${requestedByLabel}</button>`;
   } else {
-    actionButtonHtml = `
-      <div class="demoButtonsRow">
-        <a href="./contact.html?skillId=${encodeURIComponent(skill.skillId)}" class="secondaryButton">Connect</a>
-        <button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>
-      </div>
-    `;
+    actionButtonHtml = `<button type="button" class="primaryButton proposeSwapButton" data-skill-id="${escapeHtml(skill.skillId)}">Propose Swap</button>`;
   }
 
   cardArticle.innerHTML = `
     <div>
       <div class="skillCardTopBadges">
         <span class="${typeBadgeClass}">${typeBadgeLabel}</span>
-        <span class="categoryBadge">${escapeHtml(skill.category)}</span>
+        <div class="skillCardBadgeCluster">
+          <span class="categoryBadge">${escapeHtml(skill.category)}</span>
+          ${bookmarkButtonHtml}
+        </div>
       </div>
       <h2 class="skillCardTitle">${escapeHtml(skill.title)}</h2>
       <p class="skillTopicLine">${escapeHtml(skill.skillName)} • ${escapeHtml(skill.skillLevel)} (${skill.estimatedHours} hr)</p>
@@ -105,7 +118,11 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
 
     <div class="skillCardFooter">
       <div>
-        <strong>${escapeHtml(skill.ownerName)}</strong><br />
+        <a
+          href="./members.html?userId=${encodeURIComponent(skill.ownerId)}"
+          class="ownerProfileLink"
+          title="View ${escapeHtml(skill.ownerName)}'s bio and skills"
+        >${escapeHtml(skill.ownerName)} <span aria-hidden="true">↗</span></a><br />
         <span>Posted ${escapeHtml(skill.createdDate)}</span>
       </div>
       <div>
@@ -114,23 +131,54 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
     </div>
   `;
 
-  const proposeButton = cardArticle.querySelector<HTMLButtonElement>('.proposeSwapButton');
-  if (proposeButton) {
-    proposeButton.addEventListener('click', async () => {
+  const bookmarkButton = cardArticle.querySelector<HTMLButtonElement>('.bookmarkIconButton');
+  if (bookmarkButton) {
+    bookmarkButton.addEventListener('click', async () => {
       const signedInUser = authService.getCurrentUser();
       if (!signedInUser) {
         window.location.href = './index.html';
         return;
       }
 
-      await skillDataService.updateSkill(skill.skillId, {
-        status: 'pending',
-        requestedByUserId: signedInUser.userId,
-        requestedByName: signedInUser.fullName,
-        requestedByEmail: signedInUser.email
+      bookmarkButton.disabled = true;
+      const response = await fetch(
+        `/api/users/${encodeURIComponent(signedInUser.userId)}/saved`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skillId: skill.skillId })
+        }
+      );
+
+      if (response.ok) {
+        const updatedUser = (await response.json()) as UserProfile;
+        localStorage.setItem('skillzvilleCurrentUser', JSON.stringify(updatedUser));
+        const nowSaved = (updatedUser.savedSkillIds ?? []).includes(skill.skillId);
+        showBrowseToast(
+          nowSaved
+            ? `Saved "${skill.skillName}" to your Dashboard!`
+            : `Removed "${skill.skillName}" from Saved Skills.`
+        );
+        await refreshSkillGrid();
+      } else {
+        bookmarkButton.disabled = false;
+      }
+    });
+  }
+
+  const proposeButton = cardArticle.querySelector<HTMLButtonElement>('.proposeSwapButton');
+  if (proposeButton) {
+    proposeButton.addEventListener('click', () => {
+      const signedInUser = authService.getCurrentUser();
+      if (!signedInUser) {
+        window.location.href = './index.html';
+        return;
+      }
+
+      const queryParams = new URLSearchParams({
+        skillId: skill.skillId
       });
-      showBrowseToast(`Swap request sent to ${skill.ownerName} for "${skill.skillName}"!`);
-      await refreshSkillGrid();
+      window.location.href = `./contact.html?${queryParams.toString()}`;
     });
   }
 
@@ -165,6 +213,14 @@ async function refreshSkillGrid(): Promise<void> {
 
 async function initializeBrowsePage(): Promise<void> {
   renderNavbarSession();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const swapToastMessage = urlParams.get('swapSent');
+  if (swapToastMessage) {
+    showBrowseToast(swapToastMessage);
+    window.history.replaceState({}, '', './browse.html');
+  }
+  
   populateCategoryDropdown();
   await refreshSkillGrid();
 

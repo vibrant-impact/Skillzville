@@ -28,6 +28,7 @@ export interface UserProfile {
   password?: string;
   bio: string;
   joinedDate: string;
+  savedSkillIds?: string[];
 }
 
 export interface SkillItem {
@@ -52,4 +53,20 @@ export interface SkillItem {
 export interface SkillzvilleSeedData {
   users: UserProfile[];
   skills: SkillItem[];
+  messages?: DirectMessage[];
+}
+
+export interface DirectMessage {
+  messageId: string;
+  senderId: string;
+  senderName: string;
+  senderEmail: string;
+  recipientId: string;
+  recipientName: string;
+  skillId?: string | null;
+  skillName?: string | null;
+  reason: string;
+  subject: string;
+  body: string;
+  sentDate: string;
 }

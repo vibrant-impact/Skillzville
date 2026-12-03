@@ -296,89 +296,115 @@ http.createServer(async (req, res) => {
         return sendJson(res, 201, safeCreatedUser);
       }
 
-      // PATCH /api/users/:userId (Update account details & avatar)
+      // PATCH /api/users/:userId (Update account details, password & profile photo)
       const userIdMatch = pathname.match(/^\/api\/users\/([^/]+)$/);
       if (req.method === 'PATCH' && userIdMatch) {
         const targetUserId = userIdMatch[1];
         const userIndex = database.users.findIndex((u) => u.userId === targetUserId);
         if (userIndex === -1) {
-          return sendJson(res, 404, { message: 'User not found.' });
+          return sendJson(res, 404, { message: 'User account was not found.' });
         }
 
         const body = await parseRequestBody(req);
-        const targetUser = database.users[userIndex];
-        const validationErrors = [];
+        const existingUser = database.users[userIndex];
 
-        if (body.fullName !== undefined) {
-          const fullName = String(body.fullName ?? '').trim();
-          if (fullName.length < 2 || fullName.length > 80) {
-            validationErrors.push('Full name must be between 2 and 80 characters.');
-          } else {
-            targetUser.fullName = fullName;
-          }
-        }
-
-        if (body.email !== undefined) {
-          const email = String(body.email ?? '').trim().toLowerCase();
-          const emailTaken = database.users.some(
-            (u) => u.userId !== targetUserId && u.email.toLowerCase() === email
-          );
-          if (!isValidEmail(email)) {
-            validationErrors.push('A valid email address is required.');
-          } else if (emailTaken) {
-            validationErrors.push('Another account is already using that email.');
-          } else {
-            targetUser.email = email;
-          }
-        }
-
-        if (body.bio !== undefined) {
-          const bio = String(body.bio ?? '').trim();
-          if (bio.length > 300) {
-            validationErrors.push('Bio must be 300 characters or fewer.');
-          } else {
-            targetUser.bio = bio;
-          }
-        }
-
-        if (body.password !== undefined && String(body.password).length > 0) {
-          const password = String(body.password);
-          if (password.length < 6 || password.length > 100) {
-            validationErrors.push('New password must be between 6 and 100 characters.');
-          } else {
-            targetUser.password = password;
-          }
-        }
-
-        if (body.avatarUrl !== undefined) {
-          if (body.avatarUrl === null || body.avatarUrl === '') {
-            delete targetUser.avatarUrl;
-          } else {
-            const avatarUrl = String(body.avatarUrl);
-            if (!avatarUrl.startsWith('data:image/')) {
-              validationErrors.push('Avatar must be a valid image file.');
-            } else {
-              targetUser.avatarUrl = avatarUrl;
-            }
-          }
-        }
-
-        if (validationErrors.length > 0) {
-          return sendJson(res, 400, {
-            message: validationErrors[0],
-            errors: validationErrors
+        // Verify account ownership via currentPassword
+        const currentPassword = String(body.currentPassword ?? '');
+        if (!currentPassword || currentPassword !== existingUser.password) {
+          return sendJson(res, 401, {
+            message: 'Your current password is incorrect.'
           });
         }
+
+        const fullName = String(body.fullName ?? existingUser.fullName).trim();
+        const email = String(body.email ?? existingUser.email).trim().toLowerCase();
+        const bio = String(body.bio ?? existingUser.bio ?? '').trim();
+        const newPassword = String(body.newPassword ?? body.password ?? '');
+
+        if (fullName.length < 2 || fullName.length > 80) {
+          return sendJson(res, 400, {
+            message: 'Full name must be between 2 and 80 characters.'
+          });
+        }
+
+        if (!isValidEmail(email)) {
+          return sendJson(res, 400, {
+            message: 'Please enter a valid email address.'
+          });
+        }
+
+        const duplicateEmail = database.users.some(
+          (user) => user.userId !== targetUserId && user.email.toLowerCase() === email
+        );
+        if (duplicateEmail) {
+          return sendJson(res, 409, {
+            message: 'This email address is already in use.'
+          });
+        }
+
+        if (bio.length > 300) {
+          return sendJson(res, 400, {
+            message: 'Bio must be 300 characters or fewer.'
+          });
+        }
+
+        if (newPassword && (newPassword.length < 6 || newPassword.length > 100)) {
+          return sendJson(res, 400, {
+            message: 'New password must be between 6 and 100 characters.'
+          });
+        }
+
+        // Validate and sync both profilePhoto (Account page) and avatarUrl (Dashboard & Members)
+        const incomingPhoto =
+          body.profilePhoto !== undefined
+            ? String(body.profilePhoto ?? '')
+            : body.avatarUrl !== undefined
+              ? String(body.avatarUrl ?? '')
+              : existingUser.profilePhoto || existingUser.avatarUrl || '';
+
+        if (incomingPhoto) {
+          const validPhoto = /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(
+            incomingPhoto
+          );
+          if (!validPhoto) {
+            return sendJson(res, 400, {
+              message: 'Please upload a valid JPEG or PNG profile photo.'
+            });
+          }
+          if (incomingPhoto.length > 500000) {
+            return sendJson(res, 400, {
+              message: 'Profile photo is too large.'
+            });
+          }
+        }
+
+        const updatedUser = {
+          ...existingUser,
+          fullName,
+          email,
+          bio,
+          password: newPassword || existingUser.password
+        };
+
+        if (incomingPhoto) {
+          updatedUser.profilePhoto = incomingPhoto;
+          updatedUser.avatarUrl = incomingPhoto;
+        } else {
+          delete updatedUser.profilePhoto;
+          delete updatedUser.avatarUrl;
+        }
+
+        database.users[userIndex] = updatedUser;
 
         // Sync updated name and email across existing skills
         database.skills.forEach((skill) => {
           if (skill.ownerId === targetUserId) {
-            skill.ownerName = targetUser.fullName;
-            skill.ownerEmail = targetUser.email;
+            skill.ownerName = updatedUser.fullName;
+            skill.ownerEmail = updatedUser.email;
           }
           if (skill.requestedByUserId === targetUserId) {
-            skill.requestedByName = targetUser.fullName;
-            skill.requestedByEmail = targetUser.email;
+            skill.requestedByName = updatedUser.fullName;
+            skill.requestedByEmail = updatedUser.email;
           }
         });
 
@@ -386,17 +412,17 @@ http.createServer(async (req, res) => {
         if (Array.isArray(database.messages)) {
           database.messages.forEach((msg) => {
             if (msg.senderId === targetUserId) {
-              msg.senderName = targetUser.fullName;
-              msg.senderEmail = targetUser.email;
+              msg.senderName = updatedUser.fullName;
+              msg.senderEmail = updatedUser.email;
             }
             if (msg.recipientId === targetUserId) {
-              msg.recipientName = targetUser.fullName;
+              msg.recipientName = updatedUser.fullName;
             }
           });
         }
 
         writeDatabase(database);
-        const { password: omittedPassword, ...safeUpdatedUser } = targetUser;
+        const { password: omittedPassword, ...safeUpdatedUser } = updatedUser;
         return sendJson(res, 200, safeUpdatedUser);
       }
 

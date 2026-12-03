@@ -8,6 +8,15 @@ export interface AuthResult {
   user?: UserProfile;
 }
 
+export interface AccountUpdate {
+  fullName: string;
+  email: string;
+  bio: string;
+  profilePhoto: string;
+  currentPassword: string;
+  newPassword?: string;
+}
+
 export class AuthService {
   private apiBaseUrl: string;
 
@@ -75,6 +84,52 @@ export class AuthService {
       message: `Account created! Welcome to Skillzville, ${createdUser.fullName}.`,
       user: createdUser
     };
+  }
+
+  public async updateAccount(updates: AccountUpdate): Promise<AuthResult> {
+    const currentUser = this.getCurrentUser();
+
+    if (!currentUser) {
+      return {
+        success: false,
+        message: 'Please sign in to update your account.'
+      };
+    }
+
+    try {
+      const response = await fetch(
+        `${this.apiBaseUrl}/users/${encodeURIComponent(currentUser.userId)}`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(updates)
+        }
+      );
+
+      if (!response.ok) {
+        const errorBody = (await response.json().catch(() => ({}))) as { message?: string };
+        return {
+          success: false,
+          message: errorBody.message || 'Unable to update account.'
+        };
+      }
+
+      const updatedUser = (await response.json()) as UserProfile;
+      localStorage.setItem(CURRENT_USER_STORAGE_KEY, JSON.stringify(updatedUser));
+
+      return {
+        success: true,
+        message: 'Your account settings have been updated successfully!',
+        user: updatedUser
+      };
+    } catch {
+      return {
+        success: false,
+        message: 'Unable to connect to the server. Please try again.'
+      };
+    }
   }
 
   public getCurrentUser(): UserProfile | null {

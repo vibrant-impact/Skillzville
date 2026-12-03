@@ -30,6 +30,7 @@ export interface UserProfile {
   joinedDate: string;
   savedSkillIds?: string[];
   avatarUrl?: string;
+  profilePhoto?: string;
 }
 
 export interface SkillItem {

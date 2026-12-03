@@ -1,11 +1,13 @@
 import { DirectMessage, SkillItem, UserProfile } from '../models/skillzvilleModels.js';
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
+import { initializeThemeToggle } from '../services/themeService.js';
 
 type DashboardTab = 'teaching' | 'learning' | 'swaps' | 'saved' | 'messages';
 
 const authService = new AuthService();
 const skillDataService = new SkillDataService();
+const themeToggle = initializeThemeToggle();
 
 function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   const element = document.getElementById(elementId);

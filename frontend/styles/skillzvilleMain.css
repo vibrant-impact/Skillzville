@@ -1,3 +1,7 @@
+/* =========================================
+   RESET & BASE TYPOGRAPHY
+========================================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,7 +15,10 @@ body {
   line-height: 1.5;
 }
 
-/* Navigation Bar & Logo */
+/* =========================================
+   NAVIGATION BAR & LOGO
+========================================= */
+
 .topNavbar {
   position: sticky;
   top: 0;
@@ -86,14 +93,14 @@ body {
   background-color: #FFFFFF14;
 }
 
-.navLinkActive {
+.navLinkActive,
+.navLinkActive:hover {
   color: #0D2238;
   background-color: #A5F3E9;
   font-weight: 700;
 }
 
 .navLinkActive:hover {
-  color: #0D2238;
   background-color: #5EEAD4;
 }
 
@@ -108,7 +115,10 @@ body {
   margin-left: 0.35rem;
 }
 
-/* Buttons */
+/* =========================================
+   BUTTONS & INTERACTIVE CONTROLS
+========================================= */
+
 .primaryButton {
   background-color: #087C80;
   color: #FFFFFF;
@@ -155,114 +165,9 @@ body {
   color: #FFFFFF;
 }
 
-/* Main Container & Shared Typography */
-.pageContainer {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 2rem;
-}
-
-.eyebrow {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  margin-bottom: 0.65rem;
-  color: #087C80;
-}
-
-.pageHeading {
-  font-size: 1.9rem;
-  color: #0F172A;
-}
-
-.pageSubheading {
-  color: #475569;
-  font-size: 1rem;
-}
-
-.hiddenElement {
-  display: none;
-}
-
-/* Member Avatars & Profile Links */
-.memberAvatarCircle {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #102B46, #087C80);
-  color: #FFFFFF;
-  font-weight: 800;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.ownerProfileLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: #087C80;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: #087C8066;
-  text-underline-offset: 3px;
-}
-
-.ownerProfileLink:hover {
-  color: #102B46;
-  text-decoration-color: #102B46;
-}
-
-/* Dashboard Workspace Tabs */
-.dashboardTabsBar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  background-color: #FFFFFF;
-  border: 1px solid #DCE7EC;
-  border-radius: 16px;
-  padding: 0.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 4px 14px #193B500D;
-}
-
-.dashboardTabButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: transparent;
-  border: none;
-  padding: 0.65rem 1.05rem;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #526579;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.dashboardTabButton:hover {
-  background-color: #F0F5F8;
-  color: #102B46;
-}
-
-.dashboardTabButtonActive {
-  background-color: #102B46;
-  color: #FFFFFF;
-}
-
-.dashboardTabButtonActive:hover {
-  background-color: #102B46;
-  color: #FFFFFF;
-}
-
-/* Top-right badge + Save icon cluster */
-.skillCardBadgeCluster {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.fullWidthButton {
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
 .bookmarkIconButton {
@@ -298,36 +203,82 @@ body {
   color: #92400E;
 }
 
-.tabCountBadge {
-  background-color: #EAF4F5;
-  color: #155E63;
-  font-size: 0.78rem;
+/* =========================================
+   LAYOUT & SHARED TYPOGRAPHY
+========================================= */
+
+.pageContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
   font-weight: 800;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  letter-spacing: 0.13em;
+  margin-bottom: 0.65rem;
+  color: #087C80;
 }
 
-.dashboardTabButtonActive .tabCountBadge {
-  background-color: #5EEAD4;
-  color: #0D2238;
+.pageHeading {
+  font-size: 1.9rem;
+  color: #0F172A;
 }
 
-.swapStatusCallout {
-  background-color: #EAF4F5;
-  border-left: 4px solid #087C80;
-  border-radius: 8px;
-  padding: 0.75rem 0.9rem;
-  font-size: 0.88rem;
-  color: #17354E;
+.pageSubheading {
+  color: #475569;
+  font-size: 1rem;
 }
 
-.swapStatusCalloutMatched {
-  background-color: #DCFCE7;
-  border-left-color: #16A34A;
-  color: #166534;
+.hiddenElement {
+  display: none;
 }
 
-/* Shared Navy-to-Teal Hero Banners (Landing, Browse, Dashboard) */
+/* =========================================
+   MEMBER AVATARS & PROFILE LINKS
+========================================= */
+
+.memberAvatarCircle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #102B46, #087C80);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.memberAvatarCircle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ownerProfileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #087C80;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #087C8066;
+  text-underline-offset: 3px;
+}
+
+.ownerProfileLink:hover {
+  color: #102B46;
+  text-decoration-color: #102B46;
+}
+
+/* =========================================
+   HERO BANNERS (LANDING, BROWSE, DASHBOARD)
+========================================= */
+
 .landingPage .heroCard,
 .browseHero,
 .dashboardHero {
@@ -387,7 +338,10 @@ body {
   background-color: #D9F8F3;
 }
 
-/* Landing Hero & Auth Grid */
+/* =========================================
+   LANDING PAGE & AUTHENTICATION
+========================================= */
+
 .landingGrid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -465,7 +419,6 @@ body {
   background-color: #1E4E75;
 }
 
-/* Auth Card & Forms */
 .authCard {
   background-color: #FFFFFF;
   border: 1px solid #DCE7EC;
@@ -504,6 +457,10 @@ body {
   border: 1px solid #E2E8F0;
 }
 
+/* =========================================
+   FORMS & FEEDBACK BANNERS
+========================================= */
+
 .formGroup {
   margin-bottom: 1.1rem;
 }
@@ -541,11 +498,6 @@ body {
   box-shadow: 0 0 0 3px #087C8020;
 }
 
-.fullWidthButton {
-  width: 100%;
-  margin-top: 0.5rem;
-}
-
 .feedbackBanner {
   padding: 0.75rem 1rem;
   border-radius: 8px;
@@ -566,7 +518,10 @@ body {
   border: 1px solid #86EFAC;
 }
 
-/* Browse & Filter Controls */
+/* =========================================
+   BROWSE & FILTER CONTROLS
+========================================= */
+
 .browseHeader {
   display: flex;
   justify-content: space-between;
@@ -647,7 +602,10 @@ body {
   border-color: #087C80;
 }
 
-/* Skills Grid & Cards */
+/* =========================================
+   SKILLS GRID & CARDS
+========================================= */
+
 .resultsSummaryBar {
   display: flex;
   justify-content: space-between;
@@ -686,6 +644,12 @@ body {
   margin-bottom: 0.65rem;
 }
 
+.skillCardBadgeCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .listingTypeBadgeOffer {
   background-color: #CCFBF1;
   color: #115E59;
@@ -713,6 +677,8 @@ body {
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .skillCardTitle {
@@ -739,12 +705,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   font-size: 0.82rem;
   color: #64748B;
-}
-
-.skillCardFooter {
-  gap: 0.75rem;
 }
 
 .skillCardFooter > div:last-child {
@@ -760,7 +723,10 @@ body {
   color: #475569;
 }
 
-/* Dashboard Page */
+/* =========================================
+   DASHBOARD WORKSPACE & TABS
+========================================= */
+
 .dashboardStats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -812,6 +778,74 @@ body {
 .statLearn .statIcon {
   background: #EDE5FF;
   color: #6941A5;
+}
+
+.dashboardTabsBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EC;
+  border-radius: 16px;
+  padding: 0.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px #193B500D;
+}
+
+.dashboardTabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  padding: 0.65rem 1.05rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #526579;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dashboardTabButton:hover {
+  background-color: #F0F5F8;
+  color: #102B46;
+}
+
+.dashboardTabButtonActive,
+.dashboardTabButtonActive:hover {
+  background-color: #102B46;
+  color: #FFFFFF;
+}
+
+.tabCountBadge {
+  background-color: #EAF4F5;
+  color: #155E63;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.dashboardTabButtonActive .tabCountBadge {
+  background-color: #5EEAD4;
+  color: #0D2238;
+}
+
+.swapStatusCallout {
+  background-color: #EAF4F5;
+  border-left: 4px solid #087C80;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  color: #17354E;
+}
+
+.swapStatusCalloutMatched {
+  background-color: #DCFCE7;
+  border-left-color: #16A34A;
+  color: #166534;
 }
 
 .sectionHeading {
@@ -877,7 +911,10 @@ body {
   background: #A61B29;
 }
 
-/* Skill Editor Page */
+/* =========================================
+   SKILL & ACCOUNT EDITOR PAGE
+========================================= */
+
 .backLink {
   display: inline-block;
   color: #126A76;
@@ -969,13 +1006,155 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Focus Accessibility */
+/* =========================================
+   THEME TOGGLE & DARK MODE
+========================================= */
+
+.themeToggleButton {
+  background-color: #0D2238;
+  color: #A5F3E9;
+  border: 1px solid #5EEAD44D;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.themeToggleButton:hover {
+  background-color: #163B59;
+  color: #FFFFFF;
+}
+
+body.darkMode {
+  background-color: #0B1622;
+  color: #E2E8F0;
+}
+
+body.darkMode .authCard,
+body.darkMode .filterControlPanel,
+body.darkMode .skillCard,
+body.darkMode .emptyStateCard,
+body.darkMode .dashboardTabsBar,
+body.darkMode .editorPage .skillEditor {
+  background-color: #112233;
+  border-color: #24435E;
+  color: #E2E8F0;
+}
+
+body.darkMode .pageHeading,
+body.darkMode .skillCardTitle,
+body.darkMode .dashboardPage #mySkills h3,
+body.darkMode .sectionHeading h2,
+body.darkMode .authCard h2,
+body.darkMode .authCard h3 {
+  color: #F8FAFC;
+}
+
+body.darkMode .pageSubheading,
+body.darkMode .authCard .heroDescription,
+body.darkMode .skillDescription,
+body.darkMode .dashboardPage #mySkills p,
+body.darkMode .sectionHeading p,
+body.darkMode .editorIntro,
+body.darkMode .resultsSummaryBar,
+body.darkMode .skillCardFooter,
+body.darkMode .formLabel,
+body.darkMode .dashboardStats small {
+  color: #CBD5E1;
+}
+
+body.darkMode .skillTopicLine,
+body.darkMode .ownerProfileLink,
+body.darkMode .formSectionTitle,
+body.darkMode .backLink,
+body.darkMode .eyebrow {
+  color: #5EEAD4;
+}
+
+body.darkMode .formInput,
+body.darkMode .formTextarea,
+body.darkMode .formSelect {
+  background-color: #0D1B2A;
+  border-color: #365D7D;
+  color: #F8FAFC;
+}
+
+body.darkMode .formInput::placeholder,
+body.darkMode .formTextarea::placeholder {
+  color: #94A3B8;
+}
+
+body.darkMode .secondaryButton,
+body.darkMode .categoryPill,
+body.darkMode .authTabs,
+body.darkMode .typeToggleGroup {
+  background-color: #1A334B;
+  border-color: #33587A;
+  color: #F1F5F9;
+}
+
+body.darkMode .secondaryButton:hover,
+body.darkMode .categoryPill:hover {
+  background-color: #244564;
+  color: #FFFFFF;
+}
+
+body.darkMode .typeToggleButton,
+body.darkMode .authTabButton,
+body.darkMode .dashboardTabButton {
+  color: #CBD5E1;
+}
+
+body.darkMode .typeToggleButtonActive,
+body.darkMode .authTabButtonActive,
+body.darkMode .dashboardTabButtonActive,
+body.darkMode .dashboardTabButtonActive:hover {
+  background-color: #087C80;
+  border-color: #087C80;
+  color: #FFFFFF;
+}
+
+body.darkMode .dashboardPage #mySkills p:nth-of-type(2),
+body.darkMode .swapStatusCallout {
+  background-color: #163348;
+  color: #E2E8F0;
+}
+
+body.darkMode .swapStatusCalloutMatched {
+  background-color: #143628;
+  color: #A7F3D0;
+}
+
+body.darkMode .dashboardPage #feedback:not(:empty),
+body.darkMode .editorPage #feedback:not(:empty) {
+  background-color: #112233;
+  color: #E2E8F0;
+}
+
+body.darkMode.dashboardPage #mySkills h3 {
+  color: #F8FAFC;
+}
+
+body.darkMode.dashboardPage #mySkills p {
+  color: #CBD5E1;
+}
+
+body.darkMode.dashboardPage #mySkills p:nth-of-type(2) {
+  background-color: #163348;
+  color: #A5F3E9;
+  border: 1px solid #274E6B;
+}
+
+/* =========================================
+   ACCESSIBILITY & RESPONSIVE BREAKPOINTS
+========================================= */
+
 :focus-visible {
   outline: 3px solid #0B8E99;
   outline-offset: 3px;
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 860px) {
   .landingGrid,
   .editorLayout {

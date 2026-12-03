@@ -6,9 +6,11 @@ import {
   SkillCategory,
   SkillLevel
 } from '../models/skillzvilleModels.js';
+import { initializeThemeToggle } from '../services/themeService.js';
 
 const authService = new AuthService();
 const skillDataService = new SkillDataService();
+const themeToggle = initializeThemeToggle();
 
 function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   const element = document.getElementById(elementId);

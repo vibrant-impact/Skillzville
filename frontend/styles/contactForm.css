@@ -542,6 +542,83 @@ select.contactInput {
 }
 
 /* =========================================
+   CONNECT PAGE DARK MODE OVERRIDES
+========================================= */
+
+body.darkMode .contactPage {
+  background: transparent;
+  border: none;
+}
+
+body.darkMode .contactCard,
+body.darkMode .contactForm,
+body.darkMode .contactSection,
+body.darkMode .selectedSkillPanel {
+  background: #112233;
+  border-color: #24435E;
+  color: #E2E8F0;
+}
+
+body.darkMode .contactField {
+  background: transparent;
+  border: none;
+}
+
+body.darkMode .selectedSkillPanel > div > div,
+body.darkMode .contactAgreement,
+body.darkMode .contactPrivacy {
+  background: #0D1B2A;
+  border-color: #24435E;
+  color: #CBD5E1;
+}
+
+body.darkMode .contactHero {
+  background: linear-gradient(115deg, #102B46, #155C70);
+  color: #FFFFFF;
+}
+
+body.darkMode .contactSectionTitle,
+body.darkMode .selectedSkillPanel h2,
+body.darkMode .selectedSkillPanel strong {
+  color: #F8FAFC;
+}
+
+body.darkMode .contactSectionDescription,
+body.darkMode .contactField label,
+body.darkMode .contactAgreement label,
+body.darkMode .selectedSkillPanel p,
+body.darkMode .selectedSkillPanel span,
+body.darkMode .contactPrivacy p,
+body.darkMode .contactCounter {
+  color: #CBD5E1;
+}
+
+body.darkMode .contactInput,
+body.darkMode .contactTextarea {
+  background: #0D1B2A;
+  border-color: #365D7D;
+  color: #F8FAFC;
+}
+
+body.darkMode .contactInput::placeholder,
+body.darkMode .contactTextarea::placeholder {
+  color: #94A3B8;
+}
+
+body.darkMode .contactActions a,
+body.darkMode .contactActions button[type="button"] {
+  background: #1A334B;
+  border-color: #33587A;
+  color: #F1F5F9;
+}
+
+body.darkMode .contactActions button[type="submit"] {
+  background: #087C80;
+  border-color: #087C80;
+  color: #FFFFFF;
+}
+
+/* =========================================
    TABLET & MOBILE RESPONSIVENESS
 ========================================= */
 

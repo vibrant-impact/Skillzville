@@ -19,10 +19,13 @@
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
 import { SkillItem, UserProfile } from '../models/skillzvilleModels.js';
+import { initializeThemeToggle } from '../services/themeService.js';
 
 const auth = new AuthService();
 
 const skillDataService = new SkillDataService();
+
+const themeToggle = initializeThemeToggle();
 
 /* =========================================
    CONTACT FORM MODEL

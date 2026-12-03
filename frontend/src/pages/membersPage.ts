@@ -1,9 +1,11 @@
 import { SkillItem, UserProfile } from '../models/skillzvilleModels.js';
 import { AuthService } from '../services/authService.js';
 import { SkillDataService } from '../services/skillDataService.js';
+import { initializeThemeToggle } from '../services/themeService.js';
 
 const authService = new AuthService();
 const skillDataService = new SkillDataService();
+const themeToggle = initializeThemeToggle();
 
 const navUserBadge = document.getElementById('navUserBadge') as HTMLSpanElement;
 const navLogoutButton = document.getElementById('navLogoutButton') as HTMLButtonElement;

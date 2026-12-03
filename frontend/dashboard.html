@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>My Dashboard | Skillzville</title>
   <link rel="stylesheet" href="./styles/skillzvilleMain.css" />
 </head>
+
 <body class="dashboardPage">
   <header class="topNavbar">
     <a href="./index.html" class="brandLogo">
       <span class="brandMark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 10l5-5 5 5" />
           <path d="M12 5v9" />
           <path d="M17 14l-5 5-5-5" />
@@ -35,9 +38,13 @@
       <div>
         <p class="eyebrow">YOUR LEARNING SPACE</p>
         <h1 class="pageHeading" id="welcome">My Dashboard</h1>
-        <p class="pageSubheading">Manage your teaching offers, learning goals, swap requests, saved skills, and messages.</p>
+        <p class="pageSubheading">Manage your teaching offers, learning goals, swap requests, saved skills, and
+          messages.</p>
       </div>
-      <a class="primaryButton" href="./postSkill.html">+ Post a Skill</a>
+      <div class="demoButtonsRow">
+        <a class="primaryButton" href="./postSkill.html">+ Post a Skill</a>
+        <a class="secondaryButton" href="./account.html">Account Settings</a>
+      </div>
     </section>
 
     <section class="dashboardStats">
@@ -95,4 +102,5 @@
 
   <script type="module" src="./dist/pages/dashboardPage.js"></script>
 </body>
+
 </html>

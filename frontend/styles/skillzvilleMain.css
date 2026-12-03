@@ -1147,6 +1147,136 @@ body.darkMode.dashboardPage #mySkills p:nth-of-type(2) {
 }
 
 /* =========================================
+   LANDING PAGE SECTIONS & SITE FOOTER
+========================================= */
+
+.landingStatsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.landingStatPill {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EC;
+  border-left: 4px solid #087C80;
+  border-radius: 16px;
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: 0 4px 16px #193B500D;
+}
+
+.landingStatPill strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #102B46;
+  white-space: nowrap;
+}
+
+.landingStatPill span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.landingSection {
+  margin-top: 2.75rem;
+}
+
+.landingStepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.landingStepsGrid .statIcon {
+  background-color: #EAF4F5;
+  color: #087C80;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.landingCategoryBanner {
+  margin-top: 2.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE7EC;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 6px 22px #193B500D;
+}
+
+.landingCategoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.landingCategoryHeader .pageSubheading {
+  margin-top: 0.35rem;
+}
+
+.landingCategoryHeader a,
+.landingCategoryLink {
+  text-decoration: none;
+}
+
+.landingCategoryLink:hover {
+  background-color: #087C80;
+  border-color: #087C80;
+  color: #FFFFFF;
+}
+
+.siteFooter {
+  margin-top: 3.5rem;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(90deg, #0D2238 0%, #102B46 55%, #134456 100%);
+  border-top: 2px solid #5EEAD4;
+  color: #D5E9EF;
+  text-align: center;
+}
+
+.siteFooterBrand {
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.siteFooterTagline {
+  font-size: 0.85rem;
+  color: #D5E9EF;
+}
+
+body.darkMode .landingStatPill,
+body.darkMode .landingCategoryBanner {
+  background-color: #112233;
+  border-color: #24435E;
+}
+
+body.darkMode .landingStatPill {
+  border-left-color: #5EEAD4;
+}
+
+body.darkMode .landingStatPill strong {
+  color: #F8FAFC;
+}
+
+body.darkMode .landingStatPill span {
+  color: #CBD5E1;
+}
+
+body.darkMode .landingStepsGrid .statIcon {
+  background-color: #163348;
+  color: #5EEAD4;
+}
+
+/* =========================================
    ACCESSIBILITY & RESPONSIVE BREAKPOINTS
 ========================================= */
 
@@ -1160,6 +1290,16 @@ body.darkMode.dashboardPage #mySkills p:nth-of-type(2) {
   .editorLayout {
     grid-template-columns: 1fr;
   }
+
+  @media (max-width: 860px) {
+    .landingGrid,
+    .editorLayout,
+    .landingStatsRow,
+    .landingStepsGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 }
 
 @media (max-width: 680px) {

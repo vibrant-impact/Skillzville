@@ -103,11 +103,11 @@
       "skillLevel": "Beginner",
       "estimatedHours": 1,
       "description": "Looking for a patient conversation partner for 30-minute weekly travel vocabulary practice.",
-      "status": "pending",
+      "status": "available",
       "createdDate": "2026-11-29",
-      "requestedByUserId": "user-101",
-      "requestedByName": "Stephanie Otteson",
-      "requestedByEmail": "stephanie.otteson@triosstudent.com"
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-205",
@@ -154,11 +154,11 @@
       "skillLevel": "Advanced",
       "estimatedHours": 2,
       "description": "I can teach you how to remove background hum, balance vocal levels, and export crisp WAV/MP3 files.",
-      "status": "pending",
+      "status": "available",
       "createdDate": "2026-11-29",
-      "requestedByUserId": "user-101",
-      "requestedByName": "Stephanie Otteson",
-      "requestedByEmail": "stephanie.otteson@triosstudent.com"
+      "requestedByUserId": null,
+      "requestedByName": null,
+      "requestedByEmail": null
     },
     {
       "skillId": "skill-208",

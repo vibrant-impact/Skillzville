@@ -7,7 +7,7 @@ type DashboardTab = 'teaching' | 'learning' | 'swaps' | 'saved' | 'messages';
 
 const authService = new AuthService();
 const skillDataService = new SkillDataService();
-const themeToggle = initializeThemeToggle();
+
 
 function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   const element = document.getElementById(elementId);
@@ -18,6 +18,7 @@ function getRequiredElement<T extends HTMLElement>(elementId: string): T {
 }
 
 async function initializeDashboardPage(): Promise<void> {
+  initializeThemeToggle();
   const sessionUser = authService.getCurrentUser();
   if (!sessionUser) {
     window.location.replace('./index.html');
@@ -45,6 +46,36 @@ async function initializeDashboardPage(): Promise<void> {
   const tabCountMessages = getRequiredElement<HTMLElement>('tabCountMessages');
 
   welcomeHeading.textContent = `Welcome, ${currentUser.fullName}!`;
+    const dashboardAvatar = getRequiredElement<HTMLDivElement>('dashboardAvatar');
+
+  function renderDashboardAvatar(): void {
+    const initials = currentUser.fullName
+      .trim()
+      .split(/\s+/)
+      .map(name => name.charAt(0))
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+
+    dashboardAvatar.textContent = initials;
+
+    if (currentUser.avatarUrl) {
+      const avatarImage = document.createElement('img');
+      avatarImage.alt = '';
+      avatarImage.style.cssText =
+        'width:100%;height:100%;object-fit:cover;border-radius:50%;';
+
+      avatarImage.addEventListener('load', () => {
+        if (currentUser.avatarUrl === avatarImage.getAttribute('src')) {
+          dashboardAvatar.replaceChildren(avatarImage);
+        }
+      });
+
+      avatarImage.src = currentUser.avatarUrl;
+    }
+  }
+
+  renderDashboardAvatar();
   navUserBadge.textContent = `Signed in: ${currentUser.fullName}`;
   navUserBadge.classList.remove('hiddenElement');
   navLogoutButton.classList.remove('hiddenElement');
@@ -86,8 +117,9 @@ async function initializeDashboardPage(): Promise<void> {
     ]);
 
     const freshUser = allUsers.find((u) => u.userId === currentUser.userId);
-    if (freshUser) {
+       if (freshUser) {
       currentUser = freshUser;
+      renderDashboardAvatar();
     }
 
     const ownedSkills = allSkills.filter((skill) => skill.ownerId === currentUser.userId);

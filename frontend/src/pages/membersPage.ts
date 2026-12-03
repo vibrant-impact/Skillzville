@@ -5,8 +5,8 @@ import { initializeThemeToggle } from '../services/themeService.js';
 
 const authService = new AuthService();
 const skillDataService = new SkillDataService();
-const themeToggle = initializeThemeToggle();
 
+initializeThemeToggle();
 const navUserBadge = document.getElementById('navUserBadge') as HTMLSpanElement;
 const navLogoutButton = document.getElementById('navLogoutButton') as HTMLButtonElement;
 const memberSearchInput = document.getElementById('memberSearchInput') as HTMLInputElement;
@@ -77,7 +77,11 @@ function renderMemberSpotlight(member: UserProfile): void {
   memberProfileSpotlight.innerHTML = `
     <div class="sectionHeading" style="margin-bottom:0.75rem;">
       <div style="display:flex;align-items:center;gap:1rem;">
-        <div class="memberAvatarCircle">${escapeHtml(getInitials(member.fullName))}</div>
+        <div class="memberAvatarCircle">
+  ${member.avatarUrl
+    ? `<img src="${escapeHtml(member.avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`
+    : escapeHtml(getInitials(member.fullName))}
+</div>
         <div>
           <p class="eyebrow" style="margin-bottom:0.2rem;">MEMBER PROFILE</p>
           <h2 class="pageHeading" style="font-size:1.5rem;">${escapeHtml(member.fullName)}</h2>
@@ -147,7 +151,11 @@ function renderMembersGrid(searchTerm = ''): void {
       <div>
         <div class="skillCardTopBadges">
           <div style="display:flex;align-items:center;gap:0.75rem;">
-            <div class="memberAvatarCircle">${escapeHtml(getInitials(member.fullName))}</div>
+            <div class="memberAvatarCircle">
+  ${member.avatarUrl
+    ? `<img src="${escapeHtml(member.avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`
+    : escapeHtml(getInitials(member.fullName))}
+</div>
             <div>
               <h2 class="skillCardTitle" style="margin-bottom:0.1rem;">${escapeHtml(member.fullName)}</h2>
               <span style="font-size:0.8rem;color:#526579;">Joined ${escapeHtml(member.joinedDate)}</span>

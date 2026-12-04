@@ -92,12 +92,14 @@ function initializeAccountPage(user: UserProfile): void {
      PAGE STATE
   ======================================== */
 
+  // Hold the photo locally until the account changes are saved.
   let profilePhoto = user.profilePhoto || '';
 
   let isProcessingPhoto = false;
 
   let isSaving = false;
 
+  // Track photo requests so a slower, older upload cannot replace the latest selection.
   let photoRequestId = 0;
 
 
@@ -233,6 +235,7 @@ function initializeAccountPage(user: UserProfile): void {
 
           const canvas = document.createElement('canvas');
 
+          // Normalize uploaded photos to a 240-pixel square.
           const size = 240;
 
           canvas.width = size;
@@ -291,6 +294,7 @@ function initializeAccountPage(user: UserProfile): void {
 
         } finally {
 
+          // Release the temporary browser URL after image processing.
           URL.revokeObjectURL(imageUrl);
 
         }
@@ -326,6 +330,7 @@ function initializeAccountPage(user: UserProfile): void {
 
     }
 
+    // Capture this upload’s ID before asynchronous image processing begins.
     const requestId = ++photoRequestId;
 
     if (!file.type.startsWith('image/')) {
@@ -427,6 +432,7 @@ function initializeAccountPage(user: UserProfile): void {
 
     }
 
+    // Invalidate any in-progress image processing when removing the photo.
     photoRequestId++;
 
     isProcessingPhoto = false;
@@ -580,6 +586,7 @@ function initializeAccountPage(user: UserProfile): void {
 
     isSaving = true;
 
+    // Temporarily disable editing and logout while the save is in progress.
     const formControls = Array.from(
       accountForm.querySelectorAll<
         HTMLInputElement |
@@ -610,6 +617,7 @@ function initializeAccountPage(user: UserProfile): void {
 
       }
 
+      // Refresh displayed fields from the returned account profile.
       if (result.user) {
 
         fullNameInput.value = result.user.fullName;

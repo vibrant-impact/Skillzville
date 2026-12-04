@@ -12,6 +12,7 @@ const authService = new AuthService();
 const skillDataService = new SkillDataService();
 const themeToggle = initializeThemeToggle();
 
+// Fail early when a required form element is missing from the page.
 function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   const element = document.getElementById(elementId);
   if (!element) {
@@ -20,11 +21,13 @@ function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   return element as T;
 }
 
+// Display editor validation or request errors.
 function showEditorFeedback(feedbackElement: HTMLElement, message: string): void {
   feedbackElement.textContent = message;
   feedbackElement.classList.add('feedbackError');
 }
 
+// Set up the skill editor for creating or editing a listing.
 async function initializePostSkillPage(): Promise<void> {
   const feedbackElement = getRequiredElement<HTMLParagraphElement>('feedback');
   const skillForm = getRequiredElement<HTMLFormElement>('skillForm');
@@ -33,6 +36,7 @@ async function initializePostSkillPage(): Promise<void> {
   const navUserBadge = getRequiredElement<HTMLSpanElement>('navUserBadge');
   const navLogoutButton = getRequiredElement<HTMLButtonElement>('navLogoutButton');
 
+  // Require a signed-in session before showing the editor.
   const currentUser = authService.getCurrentUser();
   if (!currentUser) {
     window.location.replace('./index.html');
@@ -47,14 +51,17 @@ async function initializePostSkillPage(): Promise<void> {
     window.location.href = './index.html';
   });
 
+  // Use the shared category list for the form options.
   for (const categoryName of SKILL_CATEGORIES) {
     categorySelect.add(new Option(categoryName, categoryName));
   }
 
+  // An ID in the URL switches the editor into edit mode.
   const editingSkillId = new URLSearchParams(window.location.search).get('id');
 
   if (editingSkillId) {
     const allSkills = await skillDataService.getAllSkills();
+    // Only load a listing for editing if it belongs to the signed-in user.
     const existingSkill = allSkills.find(
       (skill) => skill.skillId === editingSkillId && skill.ownerId === currentUser.userId
     );
@@ -76,6 +83,7 @@ async function initializePostSkillPage(): Promise<void> {
       'description'
     ] as const;
 
+    // Populate the editable controls from the existing listing.
     for (const fieldName of editableFieldNames) {
       const formControl = skillForm.elements.namedItem(fieldName) as
         | HTMLInputElement
@@ -88,6 +96,7 @@ async function initializePostSkillPage(): Promise<void> {
     }
   }
 
+  // Collect and validate form values before sending the listing to the service.
   skillForm.addEventListener('submit', async (event: Event) => {
     event.preventDefault();
     const formData = new FormData(skillForm);
@@ -109,12 +118,14 @@ async function initializePostSkillPage(): Promise<void> {
       return;
     }
 
+    // Disable submission while the save request is in progress.
     const submitButton = skillForm.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (submitButton) {
       submitButton.disabled = true;
     }
 
     try {
+      // Choose update or creation based on the editor mode.
       if (editingSkillId) {
         const updatedSkill = await skillDataService.updateSkill(editingSkillId, skillPayload);
         if (!updatedSkill) {
@@ -142,6 +153,7 @@ async function initializePostSkillPage(): Promise<void> {
   });
 }
 
+// Show initialization errors and hide the form when the editor cannot load.
 initializePostSkillPage().catch((error: unknown) => {
   const feedbackElement = document.getElementById('feedback');
   const skillForm = document.getElementById('skillForm') as HTMLFormElement | null;

@@ -181,6 +181,7 @@ async function initContactPage(): Promise<void> {
        SELECTED SKILL & MEMBER INTEGRATION
     ===================================== */
 
+    // Use the URL to distinguish a skill swap from a direct member connection.
     const params = new URLSearchParams(window.location.search);
     const skillId = params.get('skillId');
     const targetUserId = params.get('userId');
@@ -509,6 +510,7 @@ async function initContactPage(): Promise<void> {
 
         if (!validateForm(contactData)) {
 
+            // Move focus to the first invalid control to help the user correct the form.
             const firstInvalid =
                 form.querySelector<HTMLElement>(
                     '[aria-invalid="true"]'
@@ -529,6 +531,7 @@ async function initContactPage(): Promise<void> {
 
 try {
             if (selectedSkill) {
+                // Recheck availability before submitting because another user may have requested the skill.
                 const latestSkills = await skillDataService.getAllSkills();
                 const latestSkill = latestSkills.find(
                     skill => skill.skillId === selectedSkill?.skillId
@@ -542,6 +545,7 @@ try {
                     throw new Error('This skill is no longer available for swapping.');
                 }
 
+                // Mark the listing pending and associate it with the requesting member.
                 const updatedSkill = await skillDataService.updateSkill(latestSkill.skillId, {
                     status: 'pending',
                     requestedByUserId: currentUser.userId,
@@ -553,6 +557,7 @@ try {
                     throw new Error('Unable to update the skill status.');
                 }
 
+                // Send a separate inbox message containing the swap request details.
                 await fetch('/api/messages', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -575,6 +580,7 @@ try {
                 return;
             }
 
+            // Send a direct message when a member is selected instead of a skill.
             if (selectedMember) {
                 const messageResponse = await fetch('/api/messages', {
                     method: 'POST',

@@ -9,6 +9,7 @@ const authService = new AuthService();
 const skillDataService = new SkillDataService();
 
 
+// Fail early if the page markup is missing a required element.
 function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   const element = document.getElementById(elementId);
   if (!element) {
@@ -17,6 +18,7 @@ function getRequiredElement<T extends HTMLElement>(elementId: string): T {
   return element as T;
 }
 
+// Initialize the dashboard for the signed-in user and redirect guests to sign-in.
 async function initializeDashboardPage(): Promise<void> {
   initializeThemeToggle();
   const sessionUser = authService.getCurrentUser();
@@ -48,6 +50,7 @@ async function initializeDashboardPage(): Promise<void> {
   welcomeHeading.textContent = `Welcome, ${currentUser.fullName}!`;
     const dashboardAvatar = getRequiredElement<HTMLDivElement>('dashboardAvatar');
 
+  // Display initials immediately; replace them only after the profile image loads.
   function renderDashboardAvatar(): void {
     const initials = currentUser.fullName
       .trim()
@@ -65,6 +68,7 @@ async function initializeDashboardPage(): Promise<void> {
       avatarImage.style.cssText =
         'width:100%;height:100%;object-fit:cover;border-radius:50%;';
 
+      // Ignore an image load if the user’s avatar URL has changed in the meantime.
       avatarImage.addEventListener('load', () => {
         if (currentUser.avatarUrl === avatarImage.getAttribute('src')) {
           dashboardAvatar.replaceChildren(avatarImage);
@@ -84,6 +88,7 @@ async function initializeDashboardPage(): Promise<void> {
     window.location.href = './index.html';
   });
 
+  // Keep tab headings and descriptions together so they follow the active tab.
   const tabDescriptions: Record<DashboardTab, { title: string; subtitle: string }> = {
     teaching: {
       title: 'Skills Teaching',
@@ -107,6 +112,7 @@ async function initializeDashboardPage(): Promise<void> {
     }
   };
 
+  // Refresh skills, user profiles and messages together before rebuilding the dashboard.
   async function renderDashboard(): Promise<void> {
     const [allSkills, allUsers, messages] = await Promise.all([
       skillDataService.getAllSkills(),
@@ -116,16 +122,19 @@ async function initializeDashboardPage(): Promise<void> {
       )
     ]);
 
+    // Use the latest server profile rather than relying only on the stored session.
     const freshUser = allUsers.find((u) => u.userId === currentUser.userId);
        if (freshUser) {
       currentUser = freshUser;
       renderDashboardAvatar();
     }
 
+    // Separate the current user’s listings into teaching offers and learning requests.
     const ownedSkills = allSkills.filter((skill) => skill.ownerId === currentUser.userId);
     const offeredSkills = ownedSkills.filter((skill) => skill.listingType === 'offer');
     const requestedSkills = ownedSkills.filter((skill) => skill.listingType === 'request');
 
+    // Collect pending and matched swaps separately for owners and requesters.
     const incomingSwaps = ownedSkills.filter(
       (skill) => skill.status === 'pending' || skill.status === 'matched'
     );
@@ -136,10 +145,12 @@ async function initializeDashboardPage(): Promise<void> {
     );
     const allSwaps = [...incomingSwaps, ...outgoingSwaps];
 
+    // Resolve bookmarked listing IDs and restrict messages to the current recipient.
     const savedIds = currentUser.savedSkillIds ?? [];
     const savedSkills = allSkills.filter((skill) => savedIds.includes(skill.skillId));
     const inboxMessages = messages.filter((msg) => msg.recipientId === currentUser.userId);
 
+    // Update summary cards and tab counts from the same refreshed data.
     totalCountElement.textContent = String(ownedSkills.length);
     offersCountElement.textContent = String(offeredSkills.length);
     requestsCountElement.textContent = String(requestedSkills.length);
@@ -153,6 +164,7 @@ async function initializeDashboardPage(): Promise<void> {
     activeTabTitle.textContent = tabDescriptions[activeTab].title;
     activeTabSubtitle.textContent = tabDescriptions[activeTab].subtitle;
 
+    // Clear the previous tab content before rendering the selected view.
     mySkillsGrid.replaceChildren();
 
     if (activeTab === 'teaching' || activeTab === 'learning') {
@@ -223,6 +235,7 @@ async function initializeDashboardPage(): Promise<void> {
     }
   }
 
+  // Build an owned listing with edit and delete actions.
   function createOwnedSkillCard(skill: SkillItem): HTMLElement {
     const card = document.createElement('article');
     card.className = 'skillCard';
@@ -265,6 +278,7 @@ async function initializeDashboardPage(): Promise<void> {
     return card;
   }
 
+  // Build a swap card with direction-specific status and available actions.
   function createSwapCard(skill: SkillItem, direction: 'incoming' | 'outgoing'): HTMLElement {
     const card = document.createElement('article');
     card.className = 'skillCard';
@@ -305,6 +319,7 @@ async function initializeDashboardPage(): Promise<void> {
     const actions = document.createElement('div');
     actions.className = 'dashboardActions';
 
+    // Reuse the same reset operation for declining, cancelling and reopening swaps.
     const resetSwap = async (feedbackMsg: string): Promise<void> => {
       await skillDataService.updateSkill(skill.skillId, {
         status: 'available',
@@ -355,6 +370,7 @@ async function initializeDashboardPage(): Promise<void> {
     return card;
   }
 
+  // Build a bookmarked listing and allow eligible swaps or removal from saved skills.
   function createSavedSkillCard(skill: SkillItem): HTMLElement {
     const card = document.createElement('article');
     card.className = 'skillCard';
@@ -403,6 +419,7 @@ async function initializeDashboardPage(): Promise<void> {
     return card;
   }
 
+// Display an inbox message with reply and delete actions.
 function createMessageCard(msg: DirectMessage): HTMLElement {
     const card = document.createElement('article');
     card.className = 'skillCard';
@@ -464,6 +481,7 @@ function createMessageCard(msg: DirectMessage): HTMLElement {
     return card;
   }
 
+  // Switch the active tab and refresh its data without navigating away.
   const tabButtons = document.querySelectorAll<HTMLButtonElement>('.dashboardTabButton');
   tabButtons.forEach((button) => {
     button.addEventListener('click', async () => {

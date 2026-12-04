@@ -13,15 +13,18 @@ const memberSearchInput = document.getElementById('memberSearchInput') as HTMLIn
 const membersGridContainer = document.getElementById('membersGridContainer') as HTMLElement;
 const memberProfileSpotlight = document.getElementById('memberProfileSpotlight') as HTMLElement;
 
+// Cache loaded users and skills for local member searches.
 let allUsers: UserProfile[] = [];
 let allSkills: SkillItem[] = [];
 
+// Convert text to HTML-escaped text for use in generated markup.
 function escapeHtml(rawText: string): string {
   const tempDiv = document.createElement('div');
   tempDiv.textContent = rawText;
   return tempDiv.innerHTML;
 }
 
+// Use up to two name initials when no profile image URL is provided.
 function getInitials(fullName: string): string {
   return fullName
     .split(/\s+/)
@@ -31,6 +34,7 @@ function getInitials(fullName: string): string {
     .join('');
 }
 
+// Reflect the current session in the navigation controls.
 function renderNavbarSession(): void {
   const currentUser = authService.getCurrentUser();
   if (currentUser) {
@@ -43,6 +47,7 @@ function renderNavbarSession(): void {
   }
 }
 
+// Show the selected member’s bio, teaching offers and learning requests.
 function renderMemberSpotlight(member: UserProfile): void {
   const currentUser = authService.getCurrentUser();
   const isSelf = currentUser?.userId === member.userId;
@@ -70,10 +75,12 @@ function renderMemberSpotlight(member: UserProfile): void {
           .join(' ')
       : '<span>No learning requests posted yet.</span>';
 
+  // Avoid offering a connection action on the signed-in user’s own profile.
   const connectActionHtml = isSelf
     ? `<span class="categoryBadge">Your Profile</span>`
     : `<a href="./contact.html?userId=${encodeURIComponent(member.userId)}" class="primaryButton" style="text-decoration:none;">Connect with ${escapeHtml(member.fullName)}</a>`;
 
+  // Render a profile photo when an avatar URL exists; otherwise show initials.
   memberProfileSpotlight.innerHTML = `
     <div class="sectionHeading" style="margin-bottom:0.75rem;">
       <div style="display:flex;align-items:center;gap:1rem;">
@@ -108,6 +115,7 @@ function renderMemberSpotlight(member: UserProfile): void {
   });
 }
 
+// Search member names, bios and associated skill text without another fetch.
 function renderMembersGrid(searchTerm = ''): void {
   const normalizedQuery = searchTerm.trim().toLowerCase();
   const currentUser = authService.getCurrentUser();
@@ -139,6 +147,7 @@ function renderMembersGrid(searchTerm = ''): void {
     return;
   }
 
+  // Build each member card with skill counts and a photo or initials fallback.
   for (const member of visibleUsers) {
     const memberSkills = allSkills.filter((skill) => skill.ownerId === member.userId);
     const offerCount = memberSkills.filter((s) => s.listingType === 'offer').length;
@@ -184,6 +193,7 @@ function renderMembersGrid(searchTerm = ''): void {
   }
 }
 
+// Load member and skill data, then enable directory search and profile navigation.
 async function initializeMembersPage(): Promise<void> {
   renderNavbarSession();
   navLogoutButton.addEventListener('click', () => {
@@ -200,6 +210,7 @@ async function initializeMembersPage(): Promise<void> {
   allUsers = usersResponse;
   allSkills = skillsList;
 
+  // Open a specific profile when arriving from a link with a user ID.
   const focusedUserId = new URLSearchParams(window.location.search).get('userId');
   if (focusedUserId) {
     const targetMember = allUsers.find((u) => u.userId === focusedUserId);

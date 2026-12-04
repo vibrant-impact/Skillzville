@@ -1,6 +1,6 @@
 # Skillzville – Skill-Swap / Peer Learning App
 
-![Skillzville Core Application Walkthrough](skillzville.gif)
+<img src="skillzville.gif" alt="Skillzville Walkthrough" width="800">
 
 A full-stack TypeScript and Node.js peer-learning web application that allows users to register, sign in, manage personal teaching offers and learning requests, bookmark skills, customize their profile photo, connect with peers, and discover skills across the community.
 

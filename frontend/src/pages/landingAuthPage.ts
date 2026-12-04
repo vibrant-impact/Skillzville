@@ -19,17 +19,20 @@ const loggedInWelcomeText = document.getElementById('loggedInWelcomeText') as HT
 const navUserBadge = document.getElementById('navUserBadge') as HTMLSpanElement;
 const navLogoutButton = document.getElementById('navLogoutButton') as HTMLButtonElement;
 
+// Display authentication feedback with the appropriate success or error styling.
 function displayFeedback(message: string, isSuccess: boolean): void {
   authFeedbackBanner.textContent = message;
   authFeedbackBanner.classList.remove('hiddenElement', 'feedbackError', 'feedbackSuccess');
   authFeedbackBanner.classList.add(isSuccess ? 'feedbackSuccess' : 'feedbackError');
 }
 
+// Remove old feedback before the user changes authentication tabs.
 function clearFeedback(): void {
   authFeedbackBanner.classList.add('hiddenElement');
   authFeedbackBanner.textContent = '';
 }
 
+// Keep the visible form and active tab styling in sync.
 function switchAuthTab(activeTab: 'login' | 'register'): void {
   clearFeedback();
   if (activeTab === 'login') {
@@ -45,6 +48,7 @@ function switchAuthTab(activeTab: 'login' | 'register'): void {
   }
 }
 
+// Switch between the authentication forms and signed-in welcome panel.
 function updateSessionView(): void {
   const currentUser = authService.getCurrentUser();
 
@@ -66,7 +70,7 @@ function updateSessionView(): void {
 }
 
 async function initializeLandingPage(): Promise<void> {
-  // Pre-seed both users and skills in localStorage on initial load
+  // Initialize user and skill data in parallel before displaying the session.
   await Promise.all([
     authService.initializeUsers(),
     skillDataService.initializeSkills()
@@ -77,6 +81,7 @@ async function initializeLandingPage(): Promise<void> {
   showLoginTabButton.addEventListener('click', () => switchAuthTab('login'));
   showRegisterTabButton.addEventListener('click', () => switchAuthTab('register'));
 
+  // Authenticate the submitted credentials and navigate to the dashboard on success.
   loginForm.addEventListener('submit', async (event: Event) => {
     event.preventDefault();
     const emailInput = document.getElementById('loginEmailInput') as HTMLInputElement;
@@ -93,6 +98,7 @@ async function initializeLandingPage(): Promise<void> {
     window.location.href = './dashboard.html';
   });
 
+  // Register the new user through the authentication service.
   registerForm.addEventListener('submit', async (event: Event) => {
     event.preventDefault();
     const fullNameInput = document.getElementById('registerFullNameInput') as HTMLInputElement;
@@ -117,6 +123,7 @@ async function initializeLandingPage(): Promise<void> {
     window.location.href = './dashboard.html';
   });
 
+  // Use the configured demo accounts for the classroom demonstration.
   const demoButtons = document.querySelectorAll<HTMLButtonElement>('.demoLoginButton');
   demoButtons.forEach((button) => {
     button.addEventListener('click', async () => {
@@ -128,6 +135,7 @@ async function initializeLandingPage(): Promise<void> {
     });
   });
 
+  // Clear the session and return the landing page to its signed-out view.
   navLogoutButton.addEventListener('click', () => {
     authService.logoutUser();
     updateSessionView();

@@ -13,6 +13,7 @@ const authService = new AuthService();
 const skillDataService = new SkillDataService();
 const themeToggle = initializeThemeToggle();
 
+// Keep the active filters together for each directory refresh.
 let selectedCategory: SkillCategory | 'All' = 'All';
 let selectedListingType: ListingType | 'all' = 'all';
 let currentSearchQuery = '';
@@ -27,6 +28,7 @@ const browseToastBanner = document.getElementById('browseToastBanner') as HTMLDi
 const navUserBadge = document.getElementById('navUserBadge') as HTMLSpanElement;
 const navLogoutButton = document.getElementById('navLogoutButton') as HTMLButtonElement;
 
+// Show account controls only when a session exists.
 function renderNavbarSession(): void {
   const currentUser = authService.getCurrentUser();
   if (currentUser) {
@@ -39,6 +41,7 @@ function renderNavbarSession(): void {
   }
 }
 
+// Display temporary feedback after a swap or bookmark action.
 function showBrowseToast(message: string): void {
   browseToastBanner.textContent = message;
   browseToastBanner.classList.remove('hiddenElement');
@@ -47,6 +50,7 @@ function showBrowseToast(message: string): void {
   }, 3500);
 }
 
+// Populate categories from the shared model to keep filter options consistent.
 function populateCategoryDropdown(): void {
   categoryFilterSelect.replaceChildren();
   categoryFilterSelect.add(new Option('All Categories', 'All'));
@@ -58,12 +62,14 @@ function populateCategoryDropdown(): void {
   categoryFilterSelect.value = selectedCategory;
 }
 
+// Convert text to HTML-escaped text before inserting it into markup.
 function escapeHtml(rawText: string): string {
   const tempDiv = document.createElement('div');
   tempDiv.textContent = rawText;
   return tempDiv.innerHTML;
 }
 
+// Build a listing card using its ownership, type, status and bookmark state.
 function createSkillCardElement(skill: SkillItem): HTMLElement {
   const cardArticle = document.createElement('article');
   cardArticle.className = 'skillCard';
@@ -91,6 +97,7 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
         >${isSaved ? '★' : '☆'}</button>`
       : '';
 
+  // Choose the swap action according to ownership and availability.
   let actionButtonHtml = '';
   if (isOwnListing) {
     actionButtonHtml = `<span class="categoryBadge">Your Listing</span>`;
@@ -133,6 +140,7 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
     </div>
   `;
 
+  // Toggle the bookmark through the API and refresh the stored session on success.
   const bookmarkButton = cardArticle.querySelector<HTMLButtonElement>('.bookmarkIconButton');
   if (bookmarkButton) {
     bookmarkButton.addEventListener('click', async () => {
@@ -168,6 +176,7 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
     });
   }
 
+  // Pass the selected listing ID to the contact page after checking the session.
   const proposeButton = cardArticle.querySelector<HTMLButtonElement>('.proposeSwapButton');
   if (proposeButton) {
     proposeButton.addEventListener('click', () => {
@@ -187,6 +196,7 @@ function createSkillCardElement(skill: SkillItem): HTMLElement {
   return cardArticle;
 }
 
+// Apply all selected filters and rebuild the results or empty state.
 async function refreshSkillGrid(): Promise<void> {
   const matchingSkills = await skillDataService.filterSkills({
     searchQuery: currentSearchQuery,
@@ -213,10 +223,12 @@ async function refreshSkillGrid(): Promise<void> {
   });
 }
 
+// Initialize the directory and connect its filter controls.
 async function initializeBrowsePage(): Promise<void> {
   renderNavbarSession();
 
   const urlParams = new URLSearchParams(window.location.search);
+  // Read the swap confirmation from the URL and remove it after display.
   const swapToastMessage = urlParams.get('swapSent');
   if (swapToastMessage) {
     showBrowseToast(swapToastMessage);
@@ -246,6 +258,7 @@ async function initializeBrowsePage(): Promise<void> {
     });
   });
 
+  // Reset both filter state and visible controls to their defaults.
   clearFiltersButton.addEventListener('click', () => {
     selectedCategory = 'All';
     selectedListingType = 'all';
